@@ -1,16 +1,24 @@
-# Market Sentiment & Investment Detector
+# News Headline Signal
 
-A Python algorithm that reads financial news headlines and generates contrarian trading signals based on market psychology. "Buy the fear, sell the greed."
+A small Python script that looks for panic and greed words in financial headlines and prints the *opposite* signal:
+panic means BUY, greed means SELL. A learning exercise in text processing and calling an API, **not financial advice**.
 
-## Features
-- **Keyword Analysis**: Scans raw text for panic triggers (e.g., "crash", "blood") and greed triggers (e.g., "moon", "surge").
-- **Live Data Ingestion**: Connects to the Alpha Vantage API to fetch real-time financial news feeds.
-- **Contrarian Logic**: Automatically compares word frequencies to output direct action signals (BUY, SELL, or Wait).
+## Run it
 
-## Prerequisites
-- Python 3.x
-- `requests` library (`pip install requests`)
+```bash
+pip install -r requirements.txt
 
-## Usage
-Run the script to fetch and analyze live market news:
-`python Invest_Detection.py`
+python Invest_Detection.py "Stocks crash as recession fears grow"
+# BUY  | Stocks crash as recession fears grow
+
+python Invest_Detection.py --live AAPL
+```
+
+Live news comes from [Alpha Vantage](https://www.alphavantage.co/). Without a key the script uses their `demo` key, which
+covers very few requests. Set your own free key in the `ALPHAVANTAGE_API_KEY` environment variable.
+
+## Known issues
+
+- It only counts words. "No recession in sight" still counts as panic.
+- Exact forms only: `crash` matches, `crashed` does not.
+- The strategy was never tested against real prices, so there is no evidence that the signals are useful.
